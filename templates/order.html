@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<h1>My Order</h1>
+{% if orders %}
+<div class="order-items">
+    {% for order in orders %}
+    <div class="order-item">
+        {% if order.dish.image %}
+        <img src="{{ order.dish.image.url }}">
+        {% endif %}
+        <div class="order-item-info">
+            <h3>{{ order.dish.dish_name }}</h3>
+            <p>{{ order.dish.description }}</p>
+            <p>Price: {{ order.dish.price }} TJS</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+<div style="margin-top: 20px;">
+    <a href="{% url 'home' %}" class="btn btn-primary">Back to menu</a>
+</div>
+{% else %}
+<p>Your order is empty.</p>
+<a href="{% url 'home' %}">Order</a>
+{% endif %}
+{% endblock content %}

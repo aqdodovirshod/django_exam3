@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<h1>All Dishes</h1>
+<div class="dishes-container">
+    {% for dish in data %}
+    <div class="dish-card">
+        <h2>{{ dish.dish_name }}</h2>
+        <p>{{ dish.description }}</p>
+        <p>Price: {{ dish.price }} TJS</p>
+        {% if dish.category %}
+        <p>Category: {{ dish.category.name }}</p>
+        {% endif %}
+        {% if dish.image %}
+        <img src="{{ dish.image.url }}" alt="{{ dish.dish_name }}" style="max-width: 200px;">
+        {% endif %}
+        <div>
+            <a href="{% url 'add-to-order' dish.id %}" class="btn btn-primary">Add to Order</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock content %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<h1>Dish Details</h1>
+<div class="dish-detail">
+    <h2>{{ dish.dish_name }}</h2>
+    <p>{{ dish.description }}</p>
+    <p><strong>Price:</strong> ${{ dish.price }}</p>
+    {% if dish.category %}
+    <p><strong>Category:</strong> {{ dish.category.name }}</p>
+    {% endif %}
+    {% if dish.image %}
+    <img src="{{ dish.image.url }}" alt="{{ dish.dish_name }}" style="max-width: 300px;">
+    {% endif %}
+    <div>
+        <a href="{% url 'add-to-order' dish.id %}" class="btn btn-primary">Add to Order</a>
+        <a href="{% url 'edit-dish' dish.id %}">Edit</a> |
+        <a href="{% url 'delete-dish' dish.id %}">Delete</a> |
+        <a href="{% url 'home' %}">Back to Home</a>
+    </div>
+</div>
+{% endblock content %}

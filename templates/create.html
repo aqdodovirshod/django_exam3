@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<h1>{% if dish %}Edit Dish{% else %}Create New Dish{% endif %}</h1>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label for="dish_name">Dish Name</label>
+    <input type="text" name="dish_name" id="dish_name" value="{{ dish.dish_name|default:'' }}">
+    <label for="description">Description</label>
+    <textarea name="description" id="description">{{ dish.description|default:'' }}</textarea>
+    <label for="price">Price</label>
+    <input type="number" name="price" id="price" step="0.01" value="{{ dish.price|default:'' }}">
+    <label for="category_id">Category</label>
+    <select name="category_id" id="category_id">
+        {% for category in categories %}
+        <option value="{{ category.id }}" {% if dish and dish.category and dish.category.id==category.id %}selected{%
+            endif %}>{{ category.name }}</option>
+        {% endfor %}
+    </select>
+    <label for="image">Image</label>
+    <input type="file" name="image" id="image">
+    {% if dish.image %}
+    <p>Current image: <img src="{{ dish.image.url }}" alt="{{ dish.dish_name }}" style="max-width: 100px;"></p>
+    {% endif %}
+    <div>
+        <a href="{% url 'home' %}">Cancel</a>
+        <input type="submit" value="{% if dish %}Update Dish{% else %}Create Dish{% endif %}">
+    </div>
+</form>
+{% endblock content %}
